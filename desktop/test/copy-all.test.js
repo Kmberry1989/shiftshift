@@ -88,3 +88,18 @@ test("Copy all row lives at the end of the expanded event, key C copies it", () 
   assert.ok(rendererJs.includes('key === COPY_ALL_KEY'), "single-key handler must handle C");
   assert.ok(rendererJs.includes("Copy all"), "row must be labeled Copy all");
 });
+
+test("Main Eventer registration link survives individual and combined copy", () => {
+  const { fieldValueForKey } = require("../renderer/fields.js");
+  const event = {
+    title: "Synthetic Workshop", date: "2026-12-25",
+    startTime: "11:05", endTime: "12:45", price: "$12.50 / pair",
+    link: "https://example.invalid/Register?id=A%2Fb&src=x+y#Book",
+  };
+  assert.equal(fieldValueForKey(event, "link"), event.link);
+  assert.equal(copyAllText(event, "plain"), [
+    event.title, "Friday, December 25, 2026", "11:05 AM – 12:45 PM",
+    event.price, event.link,
+  ].join("\n"));
+  assert.ok(copyAllText(event, "labeled").endsWith("\nLink: " + event.link));
+});

@@ -87,13 +87,14 @@ function fieldValueForKey(ev, key) {
     case "a": return ev.ages || "";
     case "h": return ev.host || "";
     case "l": return ev.location || "";
+    case "link": return ev.link || "";
     default: return "";
   }
 }
 
 /* Copy all: every field the event actually has, in the same order
    as the value bubbles (name, date, time range, price, ages, host,
-   location), plus the description last when the record has one.
+   location, link), plus the description last when the record has one.
    One field per line. "labeled" (default) puts the field name
    before each value ("Name: Christmas Ornaments"); "plain" is the
    values only, same order. Empty / hidden fields are skipped in
@@ -116,6 +117,7 @@ function copyAllText(ev, format) {
   push("Ages", e.ages || "");
   push("Host", e.host || "");
   push("Location", e.location || "");
+  push("Link", e.link || "");
   push("Description", e.description || "");
   return lines.join("\n");
 }

@@ -939,7 +939,7 @@ function escapeHtml(s) {
    bubble is a single range (start–end) with key T, matching the
    single-key mapping — not separate Start/End bubbles. */
 function valueBubblesFor(ev) {
-  return SINGLE_KEYS
+  return SINGLE_KEYS.concat("link")
     .map((key) => ({ key, value: fieldValueForKey(ev, key) }))
     .filter((v) => v.value);
 }
